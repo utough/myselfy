@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import DammyBtn from "@/components/DammyBtn";
 import { PostsProvider } from "@/context/PostsContext";
 import { PostButton } from "@/components/PostButton";
 
