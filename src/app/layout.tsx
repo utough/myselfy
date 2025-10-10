@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import DammyBtn from "@/components/DammyBtn";
+import { PostsProvider } from "@/context/PostsContext";
+import { PostButton } from "@/components/PostButton";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -27,7 +30,28 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        {children}
+        <PostsProvider>
+          <div>
+            <header className="text-center font-bold p-3  border-b-1 border-zinc-200 md:hidden">
+              <h1>ヒトリ映エ</h1>
+            </header>
+            <nav className="fixed border-t-1 border-zinc-200 bg-white dark:bg-black z-50 bottom-0 grid grid-cols-3 gap-2 p-3 w-screen text-center md:flex md:flex-col md:text-left md:gap-3 md:text-2xl md:w-20 md:top-0 md:h-screen md:border-r-1 md:border-t-0 md:border-zinc-200">
+              <header className="hidden md:block">
+                <h1 className="font-medium">ヒトリ映エ</h1>
+              </header>
+              <div>
+                <a href="../">🏠</a>
+              </div>
+              <div>
+                <PostButton />
+              </div>
+              <div>
+                <a href="/profile">🙍‍♂️</a>
+              </div>
+            </nav>
+            {children}
+          </div>
+        </PostsProvider>
       </body>
     </html>
   );
